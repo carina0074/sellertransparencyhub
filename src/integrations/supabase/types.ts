@@ -739,6 +739,31 @@ export type Database = {
           },
         ]
       }
+      usage_daily_counts: {
+        Row: {
+          csv_downloads: number
+          excluded_csv_downloads: number
+          excluded_public_api_requests: number
+          public_api_requests: number
+          usage_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          csv_downloads?: number
+          excluded_csv_downloads?: number
+          excluded_public_api_requests?: number
+          public_api_requests?: number
+          usage_date: string
+        }
+        Update: {
+          csv_downloads?: number
+          excluded_csv_downloads?: number
+          excluded_public_api_requests?: number
+          public_api_requests?: number
+          usage_date?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -781,6 +806,10 @@ export type Database = {
           archive_url: string
           url: string
         }[]
+      }
+      record_usage_event: {
+        Args: { _event_type: string; _excluded: boolean }
+        Returns: undefined
       }
     }
     Enums: {

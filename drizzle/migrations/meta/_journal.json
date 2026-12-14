@@ -162,6 +162,13 @@
       "when": 1797215599228,
       "tag": "0022_add_monthly_verification_log",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797217837131,
+      "tag": "0023_add_privacy_friendly_usage_counts",
+      "breakpoints": true
     }
   ]
 }

@@ -3,7 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/api/public/marketplaces")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }) => {
+        const { recordUsageEvent } = await import("@/lib/usage.server");
+        await recordUsageEvent("public_api_request", request.headers.get("user-agent"));
         const { supabase } = await import("@/integrations/supabase/client");
         const { data, error } = await supabase
           .from("fee_records")

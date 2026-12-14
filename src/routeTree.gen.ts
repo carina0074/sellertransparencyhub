@@ -44,6 +44,7 @@ import { Route as AuthenticatedAdminDataQualityRouteImport } from './routes/_aut
 import { Route as AuthenticatedAdminEvidenceRouteImport } from './routes/_authenticated/admin.evidence'
 import { Route as AuthenticatedAdminFeedbackRouteImport } from './routes/_authenticated/admin.feedback'
 import { Route as AuthenticatedAdminSubscribersRouteImport } from './routes/_authenticated/admin.subscribers'
+import { Route as AuthenticatedAdminUsageRouteImport } from './routes/_authenticated/admin.usage'
 import { Route as AuthenticatedAdminVerificationRouteImport } from './routes/_authenticated/admin.verification'
 import { Route as ApiPublicFeeChangesRouteImport } from './routes/api/public/fee-changes'
 import { Route as ApiPublicFeesRouteImport } from './routes/api/public/fees'
@@ -232,6 +233,11 @@ const AuthenticatedAdminSubscribersRoute =
     path: '/admin/subscribers',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminUsageRoute = AuthenticatedAdminUsageRouteImport.update({
+  id: '/admin/usage',
+  path: '/admin/usage',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminVerificationRoute =
   AuthenticatedAdminVerificationRouteImport.update({
     id: '/admin/verification',
@@ -306,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/admin/evidence': typeof AuthenticatedAdminEvidenceRoute
   '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
+  '/admin/usage': typeof AuthenticatedAdminUsageRoute
   '/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/api/public/fee-changes': typeof ApiPublicFeeChangesRoute
   '/api/public/fees': typeof ApiPublicFeesRoute
@@ -348,6 +355,7 @@ export interface FileRoutesByTo {
   '/admin/evidence': typeof AuthenticatedAdminEvidenceRoute
   '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
+  '/admin/usage': typeof AuthenticatedAdminUsageRoute
   '/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/api/public/fee-changes': typeof ApiPublicFeeChangesRoute
   '/api/public/fees': typeof ApiPublicFeesRoute
@@ -393,6 +401,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/evidence': typeof AuthenticatedAdminEvidenceRoute
   '/_authenticated/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
   '/_authenticated/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
+  '/_authenticated/admin/usage': typeof AuthenticatedAdminUsageRoute
   '/_authenticated/admin/verification': typeof AuthenticatedAdminVerificationRoute
   '/api/public/fee-changes': typeof ApiPublicFeeChangesRoute
   '/api/public/fees': typeof ApiPublicFeesRoute
@@ -438,6 +447,7 @@ export interface FileRouteTypes {
     | '/admin/evidence'
     | '/admin/feedback'
     | '/admin/subscribers'
+    | '/admin/usage'
     | '/admin/verification'
     | '/api/public/fee-changes'
     | '/api/public/fees'
@@ -480,6 +490,7 @@ export interface FileRouteTypes {
     | '/admin/evidence'
     | '/admin/feedback'
     | '/admin/subscribers'
+    | '/admin/usage'
     | '/admin/verification'
     | '/api/public/fee-changes'
     | '/api/public/fees'
@@ -524,6 +535,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/evidence'
     | '/_authenticated/admin/feedback'
     | '/_authenticated/admin/subscribers'
+    | '/_authenticated/admin/usage'
     | '/_authenticated/admin/verification'
     | '/api/public/fee-changes'
     | '/api/public/fees'
@@ -815,6 +827,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSubscribersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/usage': {
+      id: '/_authenticated/admin/usage'
+      path: '/admin/usage'
+      fullPath: '/admin/usage'
+      preLoaderRoute: typeof AuthenticatedAdminUsageRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/verification': {
       id: '/_authenticated/admin/verification'
       path: '/admin/verification'
@@ -872,6 +891,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminEvidenceRoute: typeof AuthenticatedAdminEvidenceRoute
   AuthenticatedAdminFeedbackRoute: typeof AuthenticatedAdminFeedbackRoute
   AuthenticatedAdminSubscribersRoute: typeof AuthenticatedAdminSubscribersRoute
+  AuthenticatedAdminUsageRoute: typeof AuthenticatedAdminUsageRoute
   AuthenticatedAdminVerificationRoute: typeof AuthenticatedAdminVerificationRoute
   AuthenticatedAdminRecordsRecordIdRoute: typeof AuthenticatedAdminRecordsRecordIdRoute
 }
@@ -881,6 +901,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminEvidenceRoute: AuthenticatedAdminEvidenceRoute,
   AuthenticatedAdminFeedbackRoute: AuthenticatedAdminFeedbackRoute,
   AuthenticatedAdminSubscribersRoute: AuthenticatedAdminSubscribersRoute,
+  AuthenticatedAdminUsageRoute: AuthenticatedAdminUsageRoute,
   AuthenticatedAdminVerificationRoute: AuthenticatedAdminVerificationRoute,
   AuthenticatedAdminRecordsRecordIdRoute:
     AuthenticatedAdminRecordsRecordIdRoute,

@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Add privacy-friendly daily CSV-download and public-data-API counters from December 13, 2026 (America/New_York), with no backfill, IP addresses, user-agent storage or request logs.
+- [x] Exclude recognizable bots and automated/data-center clients where possible; report excluded totals separately.
+- [x] Add an admin Usage tab with daily/monthly totals, CSV export, access checks, tests and signed-in preview verification; preserve existing dataset analytics.
+
 - [x] Audit calculator outputs against live Fee Database values for every marketplace and fee type it uses; 21 tests/230 comparisons found no mismatches, intentional exclusions remain explicit, full 268-test suite passes, and no formulas or fee values changed.
 
 - [x] Summarize changed JSON keys in admin edit history, with full old/new values behind a toggle and no history writes; nested Etsy evidence diff and toggle verified in preview.

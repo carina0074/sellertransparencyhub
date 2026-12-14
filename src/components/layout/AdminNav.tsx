@@ -42,6 +42,13 @@ export function AdminNav() {
       >
         Data quality
       </Link>
+      <Link
+        to="/admin/usage"
+        activeProps={{ className: ACTIVE }}
+        inactiveProps={{ className: INACTIVE }}
+      >
+        Usage
+      </Link>
     </nav>
   );
 }

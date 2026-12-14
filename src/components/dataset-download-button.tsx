@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { API_COLUMNS, DATASETS, toCsv, type DatasetKey } from "@/lib/citation";
 import { trackEvent } from "@/lib/analytics";
+import { recordDatasetDownload } from "@/lib/usage.functions";
 
 export function DatasetDownloadButton({ dataset, label = "Download CSV" }: { dataset: DatasetKey; label?: string }) {
+  const recordDownload = useServerFn(recordDatasetDownload);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   const download = async () => {
     setState("loading");
@@ -19,6 +22,11 @@ export function DatasetDownloadButton({ dataset, label = "Download CSV" }: { dat
       a.download = `${DATASETS[dataset].file}-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      try {
+        await recordDownload({ data: { dataset } });
+      } catch {
+        // Aggregate tracking must never turn a completed download into an error.
+      }
       trackEvent("dataset_downloaded", { dataset });
       setState("idle");
     } catch {
