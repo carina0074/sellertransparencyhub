@@ -2,12 +2,14 @@ import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
+import { ExternalLink } from "lucide-react";
 import { AdminNav } from "@/components/layout/AdminNav";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { getAdminFeeRecord, markAdminFeeRecordVerifiedToday, updateAdminFeeRecord, type AdminFeeRecord } from "@/lib/admin-record-edit.functions";
+import { isAllowedArchiveUrl } from "@/lib/admin-record-edit";
 import { formatVerificationDate } from "@/lib/coverage-statistics";
 
 export const Route = createFileRoute("/_authenticated/admin/records/$recordId")({
@@ -37,6 +39,7 @@ function EditRecord({ initialRecord }: { initialRecord: AdminFeeRecord }) {
   const saveRecord = useServerFn(updateAdminFeeRecord);
   const markVerified = useServerFn(markAdminFeeRecordVerifiedToday);
   const [sourceUrl, setSourceUrl] = useState(initialRecord.source_url);
+  const [archiveUrl, setArchiveUrl] = useState(initialRecord.archive_url ?? "");
   const [sourceTitle, setSourceTitle] = useState(initialRecord.source_title);
   const [notes, setNotes] = useState(initialRecord.notes ?? "");
   const [verificationStatus, setVerificationStatus] = useState(initialRecord.verification_status);
@@ -51,6 +54,7 @@ function EditRecord({ initialRecord }: { initialRecord: AdminFeeRecord }) {
       queryClient.invalidateQueries({ queryKey: ["data-quality-records"] }),
       queryClient.invalidateQueries({ queryKey: ["fee-records"] }),
       queryClient.invalidateQueries({ queryKey: ["fee-stats"] }),
+      queryClient.invalidateQueries({ queryKey: ["archive-links"] }),
     ]);
   }
 
@@ -59,7 +63,7 @@ function EditRecord({ initialRecord }: { initialRecord: AdminFeeRecord }) {
     setBusy(true); setError(null); setStatus(null);
     try {
       await saveRecord({ data: {
-        recordId: initialRecord.id, sourceUrl, sourceTitle, notes, verificationStatus, references,
+        recordId: initialRecord.id, sourceUrl, archiveUrl, sourceTitle, notes, verificationStatus, references,
       } });
       setStatus("Record saved. Last verified was not changed.");
       await refresh();
@@ -93,8 +97,7 @@ function EditRecord({ initialRecord }: { initialRecord: AdminFeeRecord }) {
       <div className="rounded-lg border border-border p-4">
         <p className="text-sm text-muted-foreground">Last verified</p>
         <p className="mt-1 text-lg font-semibold">{formatVerificationDate(initialRecord.last_verified)}</p>
-        <Button type="button" variant="outline" className="mt-3" disabled={busy} onClick={verifyToday}>Mark as verified today</Button>
-        <p className="mt-2 max-w-56 text-xs text-muted-foreground">Use only after checking the official source. Ordinary saves never change this date.</p>
+        <p className="mt-2 max-w-56 text-xs text-muted-foreground">Ordinary saves never change this date. Use the separate verification button below only after checking the official source.</p>
       </div>
     </div>
 
@@ -102,6 +105,14 @@ function EditRecord({ initialRecord }: { initialRecord: AdminFeeRecord }) {
       <section className="grid gap-5 rounded-lg border border-border p-6 sm:grid-cols-2" aria-labelledby="source-details">
         <h2 id="source-details" className="text-lg font-semibold sm:col-span-2">Official source</h2>
         <div className="space-y-2 sm:col-span-2"><Label htmlFor="record-source-url">Source URL</Label><Input id="record-source-url" type="url" required value={sourceUrl} onChange={(event) => setSourceUrl(event.target.value)} /></div>
+        <div className="space-y-2 sm:col-span-2">
+          <div className="flex items-center justify-between gap-3">
+            <Label htmlFor="record-archive-url">Archived source URL</Label>
+            {isAllowedArchiveUrl(archiveUrl) && <a href={archiveUrl.trim()} target="_blank" rel="noreferrer" aria-label="Open archived source" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">Open <ExternalLink className="h-3 w-3" /></a>}
+          </div>
+          <Input id="record-archive-url" type="url" value={archiveUrl} onChange={(event) => setArchiveUrl(event.target.value)} placeholder="https://web.archive.org/…" aria-describedby="record-archive-help" />
+          <p id="record-archive-help" className="text-xs text-muted-foreground">Use an HTTPS link on web.archive.org, archive.ph or archive.today.</p>
+        </div>
         <div className="space-y-2 sm:col-span-2"><Label htmlFor="record-source-title">Source title</Label><Input id="record-source-title" required value={sourceTitle} onChange={(event) => setSourceTitle(event.target.value)} /></div>
         <div className="space-y-2"><Label htmlFor="record-status">Verification status</Label><select id="record-status" value={verificationStatus} onChange={(event) => setVerificationStatus(event.target.value as typeof verificationStatus)} className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm">
           <option value="verified_current_value">Current value checked against source</option><option value="partially_verified">Partially verified</option><option value="verification_pending">Verification pending</option>
@@ -126,7 +137,11 @@ function EditRecord({ initialRecord }: { initialRecord: AdminFeeRecord }) {
 
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {status && <p role="status" className="text-sm text-primary">{status}</p>}
-      <Button type="submit" disabled={busy}>{busy ? "Working…" : "Save record"}</Button>
+      <div className="flex flex-wrap gap-3">
+        <Button type="submit" disabled={busy}>{busy ? "Working…" : "Save record"}</Button>
+        <Button type="button" variant="outline" disabled={busy} onClick={verifyToday}>Mark as verified today</Button>
+      </div>
+      <p className="text-xs text-muted-foreground">Saving does not change the verification date. Mark as verified today is a separate action.</p>
     </form>
 
     <section className="mt-12" aria-labelledby="record-history">

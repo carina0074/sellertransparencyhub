@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Add an admin Archived source URL field backed by the existing evidence-capture archive links, restricted to web.archive.org, archive.ph and archive.today.
+- [x] Keep Mark as verified today separate from saving and place it beside Save record at the bottom; desktop/mobile checks and 238 tests passed without submitting either action or changing database hashes.
+
 - [x] Add an admin Data quality tab with live missing-archive, missing-quote, and over-35-day counts (22, 34 and 36 respectively on December 14).
 - [x] Add manual, admin-only HTTP checks for every primary official source and held archive URL, with statuses and no record writes; live run checked 20 unique URLs and found five official-source HTTP 403 records.
 - [x] Link each flagged row to an admin edit view showing existing field-level old/new history; ordinary saves omit verification dates and a separate “Mark as verified today” action is provided.

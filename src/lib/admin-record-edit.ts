@@ -3,11 +3,42 @@ export type EvidenceReferenceInput = { title: string; url: string; quote: string
 export type AdminFeeRecordEditInput = {
   recordId: string;
   sourceUrl: string;
+  archiveUrl: string;
   sourceTitle: string;
   notes: string;
   verificationStatus: "verified_current_value" | "partially_verified" | "verification_pending";
   references: EvidenceReferenceInput[];
 };
+
+const archiveHosts = new Set(["web.archive.org", "archive.ph", "archive.today"]);
+
+/** Empty means no manually held archive; non-empty archives use an approved HTTPS host. */
+export function normalizeArchiveUrl(value: string): string {
+  const archiveUrl = value.trim();
+  if (!archiveUrl) return "";
+  let parsed: URL;
+  try { parsed = new URL(archiveUrl); } catch { throw new Error("Enter a valid archived source URL."); }
+  if (parsed.protocol !== "https:" || !archiveHosts.has(parsed.hostname)) {
+    throw new Error("Archived source URL must use HTTPS on web.archive.org, archive.ph or archive.today.");
+  }
+  return archiveUrl;
+}
+
+export function isAllowedArchiveUrl(value: string): boolean {
+  if (!value.trim()) return false;
+  try { normalizeArchiveUrl(value); return true; } catch { return false; }
+}
+
+/** Maps the admin value to the existing capture field used by public_archive_links. */
+export function archiveCaptureValues(archiveUrl: string, processedAt: string) {
+  return {
+    wayback_url: archiveUrl || null,
+    wayback_ok: archiveUrl !== "",
+    status: archiveUrl ? "complete" : "flagged",
+    processed_at: processedAt,
+    error: null,
+  };
+}
 
 export function normalizeAdminFeeRecordEdit(input: AdminFeeRecordEditInput): AdminFeeRecordEditInput {
   if (!/^[0-9a-f-]{36}$/i.test(input.recordId)) throw new Error("Invalid record ID.");
@@ -23,7 +54,8 @@ export function normalizeAdminFeeRecordEdit(input: AdminFeeRecordEditInput): Adm
   }
   return {
     ...input,
-    sourceUrl: input.sourceUrl.trim(), sourceTitle: input.sourceTitle.trim(), notes: input.notes.trim(), references,
+    sourceUrl: input.sourceUrl.trim(), archiveUrl: normalizeArchiveUrl(input.archiveUrl),
+    sourceTitle: input.sourceTitle.trim(), notes: input.notes.trim(), references,
   };
 }
 
