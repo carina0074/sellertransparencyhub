@@ -394,7 +394,7 @@ function Index() {
                 <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-primary ring-4 ring-background" />
                 <div className="text-sm font-medium text-muted-foreground">{v.date}</div>
                 <div className="mt-1 text-foreground font-medium">{v.title}</div>
-                <p className="mt-1 text-sm text-muted-foreground">{v.summary}</p>
+                {v.date !== "November 2026" && <p className="mt-1 text-sm text-muted-foreground">{v.summary}</p>}
                 <Link
                   to="/changelog/$slug"
                   params={{ slug: v.slug }}

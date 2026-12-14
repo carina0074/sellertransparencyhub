@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PublicationMeta } from "@/components/publication-meta";
 import { Button } from "@/components/ui/button";
 import { QuickFeedback } from "@/components/quick-feedback";
 import { trackEvent } from "@/lib/analytics";
@@ -90,6 +91,7 @@ function Q3Report() {
     <>
       <PageHeader eyebrow="Q3 2026 Report" title="Marketplace Fee Transparency Report" description="Seller Transparency Hub — Amazon, Walmart Marketplace, eBay, Etsy, and Shopify" />
       <article className="mx-auto max-w-3xl space-y-5 px-4 py-12 sm:px-6 lg:px-8">
+        <PublicationMeta published="June 2026" updated="November 2026" />
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Calendar className="h-4 w-4" /> Reporting Period: July 1 – September 30, 2026
         </div>

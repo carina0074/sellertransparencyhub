@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { ArchiveCopyLink } from "@/components/archive-copy-link";
+import { PublicationMeta } from "@/components/publication-meta";
 import { archiveLinksQuery } from "@/lib/archive-links";
 import { formatVerificationDate } from "@/lib/coverage-statistics";
 import { trackEvent } from "@/lib/analytics";
@@ -48,6 +49,7 @@ function InternationalFeeGuide() {
     <Link to="/guides" className="text-sm text-primary hover:underline">← Guides</Link>
     <p className="mt-6 text-xs font-medium text-muted-foreground">eBay · US</p>
     <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">{guideTitle}</h1>
+    <PublicationMeta published="November 2026" updated="November 2026" className="mt-4" />
     <div className="mt-10 space-y-10 text-base leading-relaxed text-foreground">
       <section className="border-y border-border bg-muted/30 py-6">
         <h2 className="text-xl font-semibold">Short answer</h2>

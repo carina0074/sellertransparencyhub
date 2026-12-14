@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Calendar, Download, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PublicationMeta } from "@/components/publication-meta";
 import { Button } from "@/components/ui/button";
 import { QuickFeedback } from "@/components/quick-feedback";
 import { trackEvent } from "@/lib/analytics";
@@ -66,6 +67,7 @@ function Q2_2026_ReportPage() {
         description="Independent analysis of fee transparency across Amazon, Walmart Marketplace, eBay, and Etsy — April through June 2026."
       />
       <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+        <PublicationMeta published="June 2026" updated="November 2026" className="mb-8" />
         <div className="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:items-start print:hidden">
           <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
             This PDF is the original June 2026 publication, preserved unchanged. Some statements in it were later corrected or qualified. See the review notes on the report page.

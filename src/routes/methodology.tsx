@@ -2,6 +2,7 @@ import { shareImageMeta } from "@/lib/share-metadata";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PublicationMeta } from "@/components/publication-meta";
 import { Card, CardContent } from "@/components/ui/card";
 import { Database, ClipboardList, FileText, Archive } from "lucide-react";
 import { MethodologyTechnicalReference } from "@/components/methodology-data-model";
@@ -60,6 +61,7 @@ function MethodologyPage() {
         description="How marketplace fee and policy information is sourced, reviewed, dated, and qualified, and where its limits are."
       />
       <section className="mx-auto max-w-3xl space-y-6 px-4 py-12 sm:px-6">
+        <PublicationMeta published="June 2026" updated="November 2026" />
         <Section title="What we track">
           <p>
             Seller Transparency Hub collects and reviews publicly available fee and policy information from major e-commerce marketplaces. Research is carried out manually. Records are reviewed and updated as research is conducted and source documentation is re-evaluated. There is no automated or real-time monitoring of marketplace pages, and no fixed review schedule.

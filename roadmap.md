@@ -1,5 +1,12 @@
 # Roadmap
 
+- [x] Rewrite About as a research-project page with Chuhan Qu's maintainer statement, contact, audience, verification and limits.
+- [x] Add report/guide/Methodology bylines using supported month-level dates: Q2 June/November; Q3 and Methodology June/November; guides November/November.
+- [x] Replace the footer copyright and show each November homepage milestone description once.
+- [ ] Create /for-advisors and add navigation/footer links — blocked pending the user's page content; links intentionally absent.
+- [x] Add an optional follow-up email to quick feedback without changing analytics or newsletter behavior.
+- [x] Verify all six bylined pages, About/footer/homepage, real feedback save/delete and the full test suite; no publish or fee/calculator data changes.
+
 - [x] Merge only the Etsy Listing/Transaction conditions, preserving distinct facts, values and quotes; mark Shop set-up partially verified with the approved note.
 - [x] Validate the correction against evidence rules; 203 tests pass, all three saved records read back in preview, unchanged values/quotes hashes and five field edits logged; deliver conditions-only before/after and diff without publishing.
 

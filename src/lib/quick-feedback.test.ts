@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { followUpAnalyticsOption, markShownThisSession, wasShownThisSession, RESEARCH_SURVEY_URL } from "./quick-feedback";
-import { quickFollowUpSchema, quickAnswerSchema, QUICK_TO_USEFULNESS } from "./feedback.functions";
+import { quickFollowUpSchema, quickFollowUpContactSchema, quickAnswerSchema, QUICK_TO_USEFULNESS } from "./feedback.functions";
 
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; };
 const id = "6f1c1d1e-1111-4222-8333-444455556666";
@@ -29,6 +29,16 @@ describe("quick feedback", () => {
     expect(quickAnswerSchema.safeParse({ id, resourceType: "calculator", resourcePath: "/calculator", answer: "no" }).success).toBe(true);
     expect(quickAnswerSchema.safeParse({ id, resourceType: "calculator", resourcePath: "/calculator", answer: "maybe" }).success).toBe(false);
     expect(QUICK_TO_USEFULNESS.no).toBe("not_really");
+  });
+  it("accepts a follow-up answer without an email", () => {
+    expect(quickFollowUpContactSchema.safeParse({ id, answer: "yes", followUp: "Setting prices" }).success).toBe(true);
+  });
+  it("accepts an optional email without a follow-up answer", () => {
+    expect(quickFollowUpContactSchema.safeParse({ id, answer: "no", followUpEmail: "seller@example.com" }).success).toBe(true);
+  });
+  it("rejects an invalid email or an empty follow-up submission", () => {
+    expect(quickFollowUpContactSchema.safeParse({ id, answer: "yes", followUpEmail: "not-an-email" }).success).toBe(false);
+    expect(quickFollowUpContactSchema.safeParse({ id, answer: "no" }).success).toBe(false);
   });
   it("shows only a publicly openable survey link under the thank-you", () => {
     expect(RESEARCH_SURVEY_URL).toBe(

@@ -196,3 +196,37 @@ export const submitQuickFollowUp = createServerFn({ method: "POST" })
     if (error) throw new Error("Unable to save your answer.");
     return { ok: true as const };
   });
+
+const quickEmail = z.string().trim().email().max(254);
+
+/** One optional follow-up answer and optional permission to contact the respondent. */
+export const quickFollowUpContactSchema = z.discriminatedUnion("answer", [
+  z.object({
+    id: z.string().uuid(),
+    answer: z.literal("yes"),
+    followUp: z.enum(QUICK_USE_OPTIONS).optional(),
+    followUpEmail: quickEmail.optional(),
+  }),
+  z.object({
+    id: z.string().uuid(),
+    answer: z.literal("no"),
+    followUp: z.string().trim().min(1).max(QUICK_MISSING_MAX).optional(),
+    followUpEmail: quickEmail.optional(),
+  }),
+]).refine((data) => Boolean(data.followUp || data.followUpEmail), {
+  message: "Provide a follow-up answer or an email address",
+  path: ["followUp"],
+});
+
+export const submitQuickFollowUpContact = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => quickFollowUpContactSchema.parse(input))
+  .handler(async ({ data }) => {
+    const client = await publicClient();
+    const { error } = await client.rpc("add_feedback_follow_up_contact", {
+      _id: data.id,
+      _follow_up: data.followUp ?? null,
+      _follow_up_email: data.followUpEmail ?? null,
+    });
+    if (error) throw new Error("Unable to save your answer.");
+    return { ok: true as const };
+  });

@@ -1,9 +1,6 @@
 import { shareImageMeta } from "@/lib/share-metadata";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Eye, HeartHandshake, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -11,10 +8,10 @@ export const Route = createFileRoute("/about")({
       ...shareImageMeta,
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "About Seller Transparency Hub — Mission for E-commerce Sellers" },
-      { name: "description", content: "Independent marketplace transparency research, source-linked fee information, educational tools, and research publications." },
-      { property: "og:title", content: "About Seller Transparency Hub" },
-      { property: "og:description", content: "Why marketplace transparency matters for small and medium businesses." },
+      { title: "About the Seller Transparency Hub Research Project" },
+      { name: "description", content: "An independent, source-linked research project tracking marketplace seller fees, fee changes and policy events for U.S. small-business sellers and their advisors." },
+      { property: "og:title", content: "About the Seller Transparency Hub Research Project" },
+      { property: "og:description", content: "How this independent research project tracks and verifies marketplace fee information, who maintains it, and the limits of its coverage." },
     ],
   }),
   component: AboutPage,
@@ -24,72 +21,50 @@ function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About"
-        title="Seller fees, with the source for each one."
-        description="Seller Transparency Hub is a free reference that collects U.S. seller fees and policy changes from Amazon, eBay, Walmart, Etsy and Shopify, and links each record to the official page it came from."
+        eyebrow="About the research project"
+        title="Independent research on marketplace seller fees."
+        description="Seller Transparency Hub tracks current marketplace fees, documented fee changes and policy events for U.S. small-business sellers and the advisors who support them."
       />
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="space-y-10">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">Why this exists</h2>
-            <p className="mt-3 text-muted-foreground">
-              Fees and policies change, and the details are spread across many help pages. A change to a fee or a policy can affect what you keep from each sale.
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">What this project tracks</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              The project maintains a searchable Fee Database, a Fee Change Feed and a Policy Archive. It also publishes source-linked guides and quarterly research reports. The records describe fee values, conditions, scope and dates where the available evidence supports them.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Coverage is curated, not exhaustive. A missing record does not mean that a fee or policy change does not exist.
             </p>
           </div>
+
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">The problem</h2>
-            <p className="mt-3 text-muted-foreground">
-              What you pay to sell an item can depend on its category, size, how long it sits in storage, and whether it is returned. Each of these is explained on a different help page, so the full cost is hard to see in one place.
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">How records are verified</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Records are checked against official marketplace sources. Each record includes an official source link and a verification date. Where an archive capture is available, the public record also links to the archived copy.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              The <Link to="/methodology" className="text-primary hover:underline">Methodology</Link> explains the source standards, date meanings and verification labels. Documented corrections and rejected claims are listed on the <Link to="/corrections" className="text-primary hover:underline">Corrections</Link> page.
             </p>
           </div>
+
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">What we provide</h2>
-            <p className="mt-3 text-muted-foreground">
-              A searchable fee database, a feed of documented fee changes, a policy archive, a calculator for selected fees, and quarterly reports.
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">Who maintains this</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Seller Transparency Hub is created and maintained by Chuhan Qu, a UX designer based in New Jersey. She designs the data model, collects and verifies every fee record against official marketplace sources, archives sources on the Wayback Machine, and writes the guides and quarterly reports.
             </p>
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {[
-            { icon: Eye, title: "Source-linked information", desc: "Current fee records list their source documentation. Our Methodology explains how information is sourced, reviewed, and qualified." },
-            { icon: ShieldCheck, title: "Independent voice", desc: "We are not affiliated with any marketplace or selling platform." },
-            { icon: HeartHandshake, title: "Free public resources", desc: "Our research and tools are free to use." },
-          ].map((v) => (
-            <Card key={v.title} className="border-border">
-              <CardContent className="p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary-soft text-primary">
-                  <v.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 text-base font-semibold text-foreground">{v.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{v.desc}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-          <p className="mt-12 text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">Funding:</span> self-funded by its maintainer. No advertising, sponsorships or affiliate revenue.
-          </p>
-
-          <div className="mt-6 text-sm text-muted-foreground">
-            <h3 className="text-base font-semibold text-foreground">Contact</h3>
-            <p className="mt-2">
-              Corrections, research questions and data requests:{" "}
-              <a href="mailto:research@sellertransparency.com" className="text-primary hover:underline">
-                research@sellertransparency.com
-              </a>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Contact: <a href="mailto:research@sellertransparency.com" className="text-primary hover:underline">research@sellertransparency.com</a>
             </p>
           </div>
 
-          <div className="mt-12 rounded-2xl border border-border bg-secondary/40 p-8 text-center">
-          <h3 className="text-2xl font-semibold tracking-tight text-foreground">Try the tools</h3>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
-            Free, no sign-up. Estimate selected fees for a product, or check your account health.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button asChild><Link to="/calculator">Open the calculator</Link></Button>
-            <Button asChild variant="outline"><Link to="/health-check">Check account health</Link></Button>
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">Independence and limits</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Seller Transparency Hub is independent and is not affiliated with or endorsed by any marketplace. It is self-funded by its maintainer, with no advertising, sponsorships or affiliate revenue.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              The research and tools are free to use. They provide general information, not financial, tax or accounting advice. Marketplace fees and policies change, so sellers should confirm details with each marketplace.
+            </p>
           </div>
         </div>
       </section>

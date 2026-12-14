@@ -20,6 +20,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -48,6 +49,7 @@ export type Database = {
           wayback_ok: boolean | null
           wayback_url: string | null
         }
+        ComputedFields: never
         Insert: {
           error?: string | null
           id?: string
@@ -113,6 +115,7 @@ export type Database = {
           title: string
           value_type: string
         }
+        ComputedFields: never
         Insert: {
           announcement_date?: string | null
           category: string
@@ -181,6 +184,7 @@ export type Database = {
           record_id: string
           source_url: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           field_changed: string
@@ -224,6 +228,7 @@ export type Database = {
           value_type: string
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -297,6 +302,7 @@ export type Database = {
           usefulness_response: string
           user_type: string | null
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           created_at?: string
@@ -345,6 +351,7 @@ export type Database = {
           reason: string
           record_id: string
         }
+        ComputedFields: never
         Insert: {
           collection: string
           id?: string
@@ -380,6 +387,7 @@ export type Database = {
           summary: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           affected_categories?: string[]
           body_markdown: string
@@ -427,6 +435,7 @@ export type Database = {
           source_type: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           archive_url?: string | null
@@ -468,6 +477,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -504,6 +514,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           affected_sellers?: string | null
           announcement_date?: string | null
@@ -559,6 +570,7 @@ export type Database = {
           reviewer_email: string | null
           reviewer_id: string
         }
+        ComputedFields: never
         Insert: {
           alert_id: string
           id?: string
@@ -601,6 +613,7 @@ export type Database = {
           source_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           diff?: string | null
@@ -659,6 +672,7 @@ export type Database = {
           trigger_kind: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           content_hash?: string | null
           content_text?: string | null
@@ -698,6 +712,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -721,9 +736,13 @@ export type Database = {
         Args: { _follow_up: string; _id: string }
         Returns: boolean
       }
+      add_feedback_follow_up_contact: {
+        Args: { _follow_up: string; _follow_up_email: string; _id: string }
+        Returns: boolean
+      }
       is_valid_email: { Args: { email: string }; Returns: boolean }
       public_archive_links: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           archive_url: string
           url: string
