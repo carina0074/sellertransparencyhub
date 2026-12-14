@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Audit calculator outputs against live Fee Database values for every marketplace and fee type it uses; 21 tests/230 comparisons found no mismatches, intentional exclusions remain explicit, full 268-test suite passes, and no formulas or fee values changed.
+
 - [x] Summarize changed JSON keys in admin edit history, with full old/new values behind a toggle and no history writes; nested Etsy evidence diff and toggle verified in preview.
 - [x] Use America/New_York for explicit verification, edit-history, monthly-verification and snapshot dates; corrected only Etsy Currency conversion fee to December 13 with one normal last_verified history entry and value unchanged at 0.025.
 - [x] Classify HTTP 403/429 as amber manual-review blocks with a separate count; live preview found five blocked and zero source errors, while 404/410/5xx/network failures remain errors; 247 tests passed.
