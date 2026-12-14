@@ -5,12 +5,12 @@ import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { navGroups } from "@/components/layout/SiteHeader";
+import { aboutNavItems, navGroups } from "@/components/layout/SiteHeader";
 
 const columns = [
   ...navGroups,
   { key: "about", title: "About", items: [
-    { to: "/about", label: "About" },
+    ...aboutNavItems,
     { to: "/privacy", label: "Privacy" },
   ] },
 ] as const;

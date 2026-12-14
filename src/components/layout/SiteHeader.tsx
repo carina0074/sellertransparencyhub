@@ -20,6 +20,16 @@ export const navGroups = [
   ] },
 ] as const;
 
+export const aboutNavItems = [
+  { to: "/about", label: "About" },
+  { to: "/for-advisors", label: "For advisors" },
+] as const;
+
+const publicNavGroups = [
+  ...navGroups,
+  { key: "about", title: "About", items: aboutNavItems },
+] as const;
+
 function Dropdown({
   title,
   items,
@@ -78,8 +88,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
-          {navGroups.map((g) => <Dropdown key={g.key} title={g.title} items={g.items} />)}
-          <Link to="/about" className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" activeProps={{ className: "text-foreground" }}>About</Link>
+          {publicNavGroups.map((g) => <Dropdown key={g.key} title={g.title} items={g.items} />)}
         </nav>
 
 
@@ -96,7 +105,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <div className="border-t border-border bg-background lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3">
-            {navGroups.map((section) => (
+            {publicNavGroups.map((section) => (
               <div key={section.key}>
                 <button
                   type="button"
@@ -131,8 +140,6 @@ export function SiteHeader() {
                 )}
               </div>
             ))}
-            <Link to="/about" onClick={() => { setMobileOpen(false); setMobileSection(null); }}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-muted">About</Link>
           </div>
         </div>
       )}

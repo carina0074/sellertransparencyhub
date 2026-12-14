@@ -17,6 +17,7 @@ import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as CiteRouteImport } from './routes/cite'
 import { Route as CorrectionsRouteImport } from './routes/corrections'
 import { Route as FeesRouteImport } from './routes/fees'
+import { Route as ForAdvisorsRouteImport } from './routes/for-advisors'
 import { Route as HealthCheckRouteImport } from './routes/health-check'
 import { Route as ImpactReportsRouteImport } from './routes/impact-reports'
 import { Route as InsightsRouteImport } from './routes/insights'
@@ -85,6 +86,11 @@ const CorrectionsRoute = CorrectionsRouteImport.update({
 const FeesRoute = FeesRouteImport.update({
   id: '/fees',
   path: '/fees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForAdvisorsRoute = ForAdvisorsRouteImport.update({
+  id: '/for-advisors',
+  path: '/for-advisors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HealthCheckRoute = HealthCheckRouteImport.update({
@@ -252,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/cite': typeof CiteRoute
   '/corrections': typeof CorrectionsRoute
   '/fees': typeof FeesRoute
+  '/for-advisors': typeof ForAdvisorsRoute
   '/health-check': typeof HealthCheckRoute
   '/impact-reports': typeof ImpactReportsRoute
   '/insights': typeof InsightsRoute
@@ -291,6 +298,7 @@ export interface FileRoutesByTo {
   '/cite': typeof CiteRoute
   '/corrections': typeof CorrectionsRoute
   '/fees': typeof FeesRoute
+  '/for-advisors': typeof ForAdvisorsRoute
   '/health-check': typeof HealthCheckRoute
   '/impact-reports': typeof ImpactReportsRoute
   '/insights': typeof InsightsRoute
@@ -331,6 +339,7 @@ export interface FileRoutesById {
   '/cite': typeof CiteRoute
   '/corrections': typeof CorrectionsRoute
   '/fees': typeof FeesRoute
+  '/for-advisors': typeof ForAdvisorsRoute
   '/health-check': typeof HealthCheckRoute
   '/impact-reports': typeof ImpactReportsRoute
   '/insights': typeof InsightsRoute
@@ -372,6 +381,7 @@ export interface FileRouteTypes {
     | '/cite'
     | '/corrections'
     | '/fees'
+    | '/for-advisors'
     | '/health-check'
     | '/impact-reports'
     | '/insights'
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
     | '/cite'
     | '/corrections'
     | '/fees'
+    | '/for-advisors'
     | '/health-check'
     | '/impact-reports'
     | '/insights'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/cite'
     | '/corrections'
     | '/fees'
+    | '/for-advisors'
     | '/health-check'
     | '/impact-reports'
     | '/insights'
@@ -491,6 +503,7 @@ export interface RootRouteChildren {
   CiteRoute: typeof CiteRoute
   CorrectionsRoute: typeof CorrectionsRoute
   FeesRoute: typeof FeesRoute
+  ForAdvisorsRoute: typeof ForAdvisorsRoute
   HealthCheckRoute: typeof HealthCheckRoute
   ImpactReportsRoute: typeof ImpactReportsRoute
   InsightsRoute: typeof InsightsRoute
@@ -572,6 +585,13 @@ declare module '@tanstack/react-router' {
       path: '/fees'
       fullPath: '/fees'
       preLoaderRoute: typeof FeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-advisors': {
+      id: '/for-advisors'
+      path: '/for-advisors'
+      fullPath: '/for-advisors'
+      preLoaderRoute: typeof ForAdvisorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/health-check': {
@@ -828,6 +848,7 @@ const rootRouteChildren: RootRouteChildren = {
   CiteRoute: CiteRoute,
   CorrectionsRoute: CorrectionsRoute,
   FeesRoute: FeesRoute,
+  ForAdvisorsRoute: ForAdvisorsRoute,
   HealthCheckRoute: HealthCheckRoute,
   ImpactReportsRoute: ImpactReportsRoute,
   InsightsRoute: InsightsRoute,

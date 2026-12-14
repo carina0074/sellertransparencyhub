@@ -33,6 +33,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { url: `${BASE_URL}/policy-changes`, changefreq: "monthly", priority: "0.7" },
           { url: `${BASE_URL}/health-check`, changefreq: "monthly", priority: "0.5" },
           { url: `${BASE_URL}/about`, changefreq: "monthly", priority: "0.6" },
+          { url: `${BASE_URL}/for-advisors`, changefreq: "monthly", priority: "0.6" },
           { url: `${BASE_URL}/privacy`, changefreq: "yearly", priority: "0.3" },
           ...changelog.map((e) => ({
             url: `${BASE_URL}/changelog/${e.slug}`,

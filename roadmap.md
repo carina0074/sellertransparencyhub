@@ -3,7 +3,9 @@
 - [x] Rewrite About as a research-project page with Chuhan Qu's maintainer statement, contact, audience, verification and limits.
 - [x] Add report/guide/Methodology bylines using supported month-level dates: Q2 June/November; Q3 and Methodology June/November; guides November/November.
 - [x] Replace the footer copyright and show each November homepage milestone description once.
-- [ ] Create /for-advisors and add navigation/footer links — blocked pending the user's page content; links intentionally absent.
+- [x] Build /for-advisors with live homepage counts, advisor resources, feedback contact and navigation/footer/sitemap links.
+- [x] Generate and validate a plain black-and-white, one-page advisor PDF handout with required text and no images.
+- [x] Verify desktop/mobile navigation, live counts (46/8/5 matching homepage), handout download, metadata, tests and preview build without publishing or changing fee/calculator data.
 - [x] Add an optional follow-up email to quick feedback without changing analytics or newsletter behavior.
 - [x] Verify all six bylined pages, About/footer/homepage, real feedback save/delete and the full test suite; no publish or fee/calculator data changes.
 
