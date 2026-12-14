@@ -5,13 +5,20 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ADVISOR_DISCLAIMER, ADVISOR_INTRO, ADVISOR_USE_CASES } from "@/lib/advisor-content";
-import { getDatabaseStats } from "@/lib/fees.functions";
+import { getDatabaseStats, getFeeRecords } from "@/lib/fees.functions";
+import { ArchiveCoverageLink } from "@/components/archive-coverage-link";
+import { archiveLinksQuery } from "@/lib/archive-links";
 import { shareImageMeta } from "@/lib/share-metadata";
 
 const advisorStatsQuery = queryOptions({ queryKey: ["fee-stats"], queryFn: () => getDatabaseStats() });
+const advisorFeeRecordsQuery = queryOptions({ queryKey: ["fee-records"], queryFn: () => getFeeRecords() });
 
 export const Route = createFileRoute("/for-advisors")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(advisorStatsQuery),
+  loader: ({ context }) => Promise.all([
+    context.queryClient.ensureQueryData(advisorStatsQuery),
+    context.queryClient.ensureQueryData(advisorFeeRecordsQuery),
+    context.queryClient.ensureQueryData(archiveLinksQuery),
+  ]),
   head: () => ({
     meta: [
       ...shareImageMeta,
@@ -32,6 +39,8 @@ const useCaseIcons = [Search, History, Calculator] as const;
 
 function ForAdvisorsPage() {
   const { data: coverage } = useSuspenseQuery(advisorStatsQuery);
+  const { data: feeRecords } = useSuspenseQuery(advisorFeeRecordsQuery);
+  const { data: archiveLinks } = useSuspenseQuery(archiveLinksQuery);
   const stats = [
     { value: coverage.activeRecords, label: "Current fee records" },
     { value: coverage.historicalChanges, label: "Fee-change events" },
@@ -70,7 +79,8 @@ function ForAdvisorsPage() {
               </div>
             ))}
           </dl>
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">{ADVISOR_DISCLAIMER}</p>
+          <p className="mt-6 text-sm"><ArchiveCoverageLink records={feeRecords} archiveLinks={archiveLinks} /></p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{ADVISOR_DISCLAIMER}</p>
         </section>
 
         <div className="mt-14 grid gap-10 md:grid-cols-2">

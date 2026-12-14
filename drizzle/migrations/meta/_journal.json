@@ -155,6 +155,13 @@
       "when": 1797215213905,
       "tag": "0021_add_quick_feedback_contact",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797215599228,
+      "tag": "0022_add_monthly_verification_log",
+      "breakpoints": true
     }
   ]
 }

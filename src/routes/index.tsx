@@ -11,6 +11,10 @@ import type { FeeChange } from "@/lib/fees.functions";
 import { historicalEffectiveDate, historicalPresentation } from "@/lib/historical-fee-formatting";
 import { recentChanges, type RecentChange } from "@/lib/recent-changes";
 import { countRecordsWithQuote } from "@/lib/quote-coverage";
+import { ArchiveCoverageLink } from "@/components/archive-coverage-link";
+import { archiveLinksQuery } from "@/lib/archive-links";
+import { latestVerificationDate } from "@/lib/monthly-verifications";
+import { monthlyVerificationsQuery } from "@/lib/monthly-verifications.functions";
 import { formatVerificationDate } from "@/lib/coverage-statistics";
 import { presentFee } from "@/lib/fee-formatting";
 import type { FeeRecord } from "@/lib/fees.functions";
@@ -40,6 +44,8 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(feeRecordsQuery),
       context.queryClient.ensureQueryData(homeFeeChangesQuery),
       context.queryClient.ensureQueryData(homePolicyChangesQuery),
+      context.queryClient.ensureQueryData(archiveLinksQuery),
+      context.queryClient.ensureQueryData(monthlyVerificationsQuery),
     ]),
   component: Index,
 });
@@ -181,6 +187,8 @@ function Index() {
   const { data: feeRecords } = useSuspenseQuery(feeRecordsQuery);
   const { data: feeChanges } = useSuspenseQuery(homeFeeChangesQuery);
   const { data: policyChanges } = useSuspenseQuery(homePolicyChangesQuery);
+  const { data: archiveLinks } = useSuspenseQuery(archiveLinksQuery);
+  const { data: monthlyVerifications } = useSuspenseQuery(monthlyVerificationsQuery);
   const quotedRecords = countRecordsWithQuote(feeRecords);
   const steps = verifySteps.map((step) =>
     step.title === "Verbatim quote" && quotedRecords < feeRecords.length
@@ -193,7 +201,7 @@ function Index() {
     { value: String(coverage.historicalChanges), label: "Recorded fee changes" },
     { value: String(policyChanges.length), label: "Policy events" },
     { value: String(coverage.marketplaces), label: "Marketplaces" },
-    { value: formatVerificationDate(coverage.lastUpdated), label: "Latest verification" },
+    { value: formatVerificationDate(latestVerificationDate(monthlyVerifications, coverage.lastUpdated)), label: "Latest fee verification" },
   ];
   return (
     <>
@@ -338,6 +346,9 @@ function Index() {
                   {i < verifySteps.length - 1 && <ArrowRight className="hidden h-4 w-4 text-muted-foreground lg:block" aria-hidden />}
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">{step.desc}</p>
+                {step.title === "Archived copy" && (
+                  <p className="mt-2 text-sm"><ArchiveCoverageLink records={feeRecords} archiveLinks={archiveLinks} /></p>
+                )}
               </li>
             ))}
           </ol>

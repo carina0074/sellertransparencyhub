@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Add live main-source-only archive coverage (24 of 46 at implementation time) to the homepage and advisor page, linked to Methodology archiving guidance.
+- [x] Add an empty database-backed Monthly verification Changelog log and admin entry form, without creating an entry.
+- [x] Use the latest Monthly verification completion date on the homepage, falling back to record verification dates; verify 226 tests, admin form access and desktop/mobile preview without publishing or submitting an entry.
+
 - [x] Rewrite About as a research-project page with Chuhan Qu's maintainer statement, contact, audience, verification and limits.
 - [x] Add report/guide/Methodology bylines using supported month-level dates: Q2 June/November; Q3 and Methodology June/November; guides November/November.
 - [x] Replace the footer copyright and show each November homepage milestone description once.

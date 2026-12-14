@@ -470,6 +470,40 @@ export type Database = {
         }
         Relationships: []
       }
+      monthly_verifications: {
+        Row: {
+          corrections_issued: number
+          created_at: string
+          date_completed: string
+          id: string
+          month: string
+          notes: string | null
+          records_checked: number
+          records_updated: number
+        }
+        ComputedFields: never
+        Insert: {
+          corrections_issued?: number
+          created_at?: string
+          date_completed: string
+          id?: string
+          month: string
+          notes?: string | null
+          records_checked: number
+          records_updated: number
+        }
+        Update: {
+          corrections_issued?: number
+          created_at?: string
+          date_completed?: string
+          id?: string
+          month?: string
+          notes?: string | null
+          records_checked?: number
+          records_updated?: number
+        }
+        Relationships: []
+      }
       newsletter_subscriptions: {
         Row: {
           created_at: string

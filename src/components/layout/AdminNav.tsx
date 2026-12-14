@@ -28,6 +28,13 @@ export function AdminNav() {
       >
         Evidence &amp; alerts
       </Link>
+      <Link
+        to="/admin/verification"
+        activeProps={{ className: ACTIVE }}
+        inactiveProps={{ className: INACTIVE }}
+      >
+        Monthly verification
+      </Link>
     </nav>
   );
 }
