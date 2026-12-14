@@ -40,6 +40,7 @@ import { Route as ReportsIndexRouteImport } from './routes/reports.index'
 import { Route as ReportsAnnual2026RouteImport } from './routes/reports.annual-2026'
 import { Route as ReportsQ22026RouteImport } from './routes/reports.q2-2026'
 import { Route as ReportsQ32026RouteImport } from './routes/reports.q3-2026'
+import { Route as AuthenticatedAdminDataQualityRouteImport } from './routes/_authenticated/admin.data-quality'
 import { Route as AuthenticatedAdminEvidenceRouteImport } from './routes/_authenticated/admin.evidence'
 import { Route as AuthenticatedAdminFeedbackRouteImport } from './routes/_authenticated/admin.feedback'
 import { Route as AuthenticatedAdminSubscribersRouteImport } from './routes/_authenticated/admin.subscribers'
@@ -48,6 +49,7 @@ import { Route as ApiPublicFeeChangesRouteImport } from './routes/api/public/fee
 import { Route as ApiPublicFeesRouteImport } from './routes/api/public/fees'
 import { Route as ApiPublicMarketplacesRouteImport } from './routes/api/public/marketplaces'
 import { Route as ApiPublicPolicyChangesRouteImport } from './routes/api/public/policy-changes'
+import { Route as AuthenticatedAdminRecordsRecordIdRouteImport } from './routes/_authenticated/admin.records.$recordId'
 import { Route as ApiPublicHooksSourceMonitorRouteImport } from './routes/api/public/hooks/source-monitor'
 
 const IndexRoute = IndexRouteImport.update({
@@ -206,6 +208,12 @@ const ReportsQ32026Route = ReportsQ32026RouteImport.update({
   path: '/q3-2026',
   getParentRoute: () => ReportsRoute,
 } as any)
+const AuthenticatedAdminDataQualityRoute =
+  AuthenticatedAdminDataQualityRouteImport.update({
+    id: '/admin/data-quality',
+    path: '/admin/data-quality',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminEvidenceRoute =
   AuthenticatedAdminEvidenceRouteImport.update({
     id: '/admin/evidence',
@@ -250,6 +258,12 @@ const ApiPublicPolicyChangesRoute = ApiPublicPolicyChangesRouteImport.update({
   path: '/api/public/policy-changes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRecordsRecordIdRoute =
+  AuthenticatedAdminRecordsRecordIdRouteImport.update({
+    id: '/admin/records/$recordId',
+    path: '/admin/records/$recordId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicHooksSourceMonitorRoute =
   ApiPublicHooksSourceMonitorRouteImport.update({
     id: '/api/public/hooks/source-monitor',
@@ -288,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/changelog/': typeof ChangelogIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/reports/': typeof ReportsIndexRoute
+  '/admin/data-quality': typeof AuthenticatedAdminDataQualityRoute
   '/admin/evidence': typeof AuthenticatedAdminEvidenceRoute
   '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
@@ -296,6 +311,7 @@ export interface FileRoutesByFullPath {
   '/api/public/fees': typeof ApiPublicFeesRoute
   '/api/public/marketplaces': typeof ApiPublicMarketplacesRoute
   '/api/public/policy-changes': typeof ApiPublicPolicyChangesRoute
+  '/admin/records/$recordId': typeof AuthenticatedAdminRecordsRecordIdRoute
   '/api/public/hooks/source-monitor': typeof ApiPublicHooksSourceMonitorRoute
 }
 export interface FileRoutesByTo {
@@ -328,6 +344,7 @@ export interface FileRoutesByTo {
   '/changelog': typeof ChangelogIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/reports': typeof ReportsIndexRoute
+  '/admin/data-quality': typeof AuthenticatedAdminDataQualityRoute
   '/admin/evidence': typeof AuthenticatedAdminEvidenceRoute
   '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
   '/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
@@ -336,6 +353,7 @@ export interface FileRoutesByTo {
   '/api/public/fees': typeof ApiPublicFeesRoute
   '/api/public/marketplaces': typeof ApiPublicMarketplacesRoute
   '/api/public/policy-changes': typeof ApiPublicPolicyChangesRoute
+  '/admin/records/$recordId': typeof AuthenticatedAdminRecordsRecordIdRoute
   '/api/public/hooks/source-monitor': typeof ApiPublicHooksSourceMonitorRoute
 }
 export interface FileRoutesById {
@@ -371,6 +389,7 @@ export interface FileRoutesById {
   '/changelog/': typeof ChangelogIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/reports/': typeof ReportsIndexRoute
+  '/_authenticated/admin/data-quality': typeof AuthenticatedAdminDataQualityRoute
   '/_authenticated/admin/evidence': typeof AuthenticatedAdminEvidenceRoute
   '/_authenticated/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
   '/_authenticated/admin/subscribers': typeof AuthenticatedAdminSubscribersRoute
@@ -379,6 +398,7 @@ export interface FileRoutesById {
   '/api/public/fees': typeof ApiPublicFeesRoute
   '/api/public/marketplaces': typeof ApiPublicMarketplacesRoute
   '/api/public/policy-changes': typeof ApiPublicPolicyChangesRoute
+  '/_authenticated/admin/records/$recordId': typeof AuthenticatedAdminRecordsRecordIdRoute
   '/api/public/hooks/source-monitor': typeof ApiPublicHooksSourceMonitorRoute
 }
 export interface FileRouteTypes {
@@ -414,6 +434,7 @@ export interface FileRouteTypes {
     | '/changelog/'
     | '/guides/'
     | '/reports/'
+    | '/admin/data-quality'
     | '/admin/evidence'
     | '/admin/feedback'
     | '/admin/subscribers'
@@ -422,6 +443,7 @@ export interface FileRouteTypes {
     | '/api/public/fees'
     | '/api/public/marketplaces'
     | '/api/public/policy-changes'
+    | '/admin/records/$recordId'
     | '/api/public/hooks/source-monitor'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -454,6 +476,7 @@ export interface FileRouteTypes {
     | '/changelog'
     | '/guides'
     | '/reports'
+    | '/admin/data-quality'
     | '/admin/evidence'
     | '/admin/feedback'
     | '/admin/subscribers'
@@ -462,6 +485,7 @@ export interface FileRouteTypes {
     | '/api/public/fees'
     | '/api/public/marketplaces'
     | '/api/public/policy-changes'
+    | '/admin/records/$recordId'
     | '/api/public/hooks/source-monitor'
   id:
     | '__root__'
@@ -496,6 +520,7 @@ export interface FileRouteTypes {
     | '/changelog/'
     | '/guides/'
     | '/reports/'
+    | '/_authenticated/admin/data-quality'
     | '/_authenticated/admin/evidence'
     | '/_authenticated/admin/feedback'
     | '/_authenticated/admin/subscribers'
@@ -504,6 +529,7 @@ export interface FileRouteTypes {
     | '/api/public/fees'
     | '/api/public/marketplaces'
     | '/api/public/policy-changes'
+    | '/_authenticated/admin/records/$recordId'
     | '/api/public/hooks/source-monitor'
   fileRoutesById: FileRoutesById
 }
@@ -761,6 +787,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReportsQ32026RouteImport
       parentRoute: typeof ReportsRoute
     }
+    '/_authenticated/admin/data-quality': {
+      id: '/_authenticated/admin/data-quality'
+      path: '/admin/data-quality'
+      fullPath: '/admin/data-quality'
+      preLoaderRoute: typeof AuthenticatedAdminDataQualityRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/evidence': {
       id: '/_authenticated/admin/evidence'
       path: '/admin/evidence'
@@ -817,6 +850,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPolicyChangesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/records/$recordId': {
+      id: '/_authenticated/admin/records/$recordId'
+      path: '/admin/records/$recordId'
+      fullPath: '/admin/records/$recordId'
+      preLoaderRoute: typeof AuthenticatedAdminRecordsRecordIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/hooks/source-monitor': {
       id: '/api/public/hooks/source-monitor'
       path: '/api/public/hooks/source-monitor'
@@ -828,17 +868,22 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminDataQualityRoute: typeof AuthenticatedAdminDataQualityRoute
   AuthenticatedAdminEvidenceRoute: typeof AuthenticatedAdminEvidenceRoute
   AuthenticatedAdminFeedbackRoute: typeof AuthenticatedAdminFeedbackRoute
   AuthenticatedAdminSubscribersRoute: typeof AuthenticatedAdminSubscribersRoute
   AuthenticatedAdminVerificationRoute: typeof AuthenticatedAdminVerificationRoute
+  AuthenticatedAdminRecordsRecordIdRoute: typeof AuthenticatedAdminRecordsRecordIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminDataQualityRoute: AuthenticatedAdminDataQualityRoute,
   AuthenticatedAdminEvidenceRoute: AuthenticatedAdminEvidenceRoute,
   AuthenticatedAdminFeedbackRoute: AuthenticatedAdminFeedbackRoute,
   AuthenticatedAdminSubscribersRoute: AuthenticatedAdminSubscribersRoute,
   AuthenticatedAdminVerificationRoute: AuthenticatedAdminVerificationRoute,
+  AuthenticatedAdminRecordsRecordIdRoute:
+    AuthenticatedAdminRecordsRecordIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

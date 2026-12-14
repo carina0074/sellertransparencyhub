@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Add an admin Data quality tab with live missing-archive, missing-quote, and over-35-day counts (22, 34 and 36 respectively on December 14).
+- [x] Add manual, admin-only HTTP checks for every primary official source and held archive URL, with statuses and no record writes; live run checked 20 unique URLs and found five official-source HTTP 403 records.
+- [x] Link each flagged row to an admin edit view showing existing field-level old/new history; ordinary saves omit verification dates and a separate “Mark as verified today” action is provided.
+- [x] Verify desktop/mobile, signed-out protection, unchanged fee data/history during checks, 235 tests and build without publishing or clicking save/verification actions.
+
 - [x] Add live main-source-only archive coverage (24 of 46 at implementation time) to the homepage and advisor page, linked to Methodology archiving guidance.
 - [x] Add an empty database-backed Monthly verification Changelog log and admin entry form, without creating an entry.
 - [x] Use the latest Monthly verification completion date on the homepage, falling back to record verification dates; verify 226 tests, admin form access and desktop/mobile preview without publishing or submitting an entry.

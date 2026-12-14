@@ -35,6 +35,13 @@ export function AdminNav() {
       >
         Monthly verification
       </Link>
+      <Link
+        to="/admin/data-quality"
+        activeProps={{ className: ACTIVE }}
+        inactiveProps={{ className: INACTIVE }}
+      >
+        Data quality
+      </Link>
     </nav>
   );
 }
