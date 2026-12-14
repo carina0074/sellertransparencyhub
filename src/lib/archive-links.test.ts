@@ -6,8 +6,8 @@ const ARCHIVE = `https://web.archive.org/web/20261102033327/${SOURCE}`;
 
 describe("archived copy links", () => {
   test("archive date uses the capture timestamp, including across US timezones", () => {
-    expect(archiveDate(ARCHIVE)).toBe("Nov 2, 2026");
-    expect(archiveDate("https://web.archive.org/web/20261106015113/https://example.com")).toBe("Nov 6, 2026");
+    expect(archiveDate(ARCHIVE)).toBe("Nov 1, 2026");
+    expect(archiveDate("https://web.archive.org/web/20261106015113/https://example.com")).toBe("Nov 5, 2026");
     expect(archiveDate("https://example.com/20261102033327/")).toBeNull();
   });
   test("source URL normalization drops fragment, trailing slash and case", () => {

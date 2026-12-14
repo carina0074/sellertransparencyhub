@@ -3,6 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Json } from "@/integrations/supabase/types";
 import { adminRecordUpdateValues, archiveCaptureValues, normalizeAdminFeeRecordEdit, type AdminFeeRecordEditInput, type EvidenceReferenceInput } from "./admin-record-edit";
 import { normalizeSourceUrl } from "./archive-links";
+import { todayInEastern } from "./eastern-time";
 
 export type FeeRecordHistoryEntry = {
   id: string;
@@ -141,7 +142,7 @@ export const markAdminFeeRecordVerifiedToday = createServerFn({ method: "POST" }
   })
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
-    const lastVerified = new Date().toISOString().slice(0, 10);
+    const lastVerified = todayInEastern();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("fee_records")
       .update({ last_verified: lastVerified }).eq("id", data.recordId);

@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { createMonthlyVerification, getMonthlyVerifications } from "@/lib/monthly-verifications.functions";
 import { formatVerificationMonth } from "@/lib/monthly-verifications";
 import { formatVerificationDate } from "@/lib/coverage-statistics";
+import { todayInEastern } from "@/lib/eastern-time";
 
 export const Route = createFileRoute("/_authenticated/admin/verification")({
   ssr: false,
@@ -25,8 +26,8 @@ function MonthlyVerificationAdminPage() {
     queryKey: ["monthly-verifications"],
     queryFn: () => fetchEntries(),
   });
-  const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
-  const [dateCompleted, setDateCompleted] = useState(() => new Date().toISOString().slice(0, 10));
+  const [month, setMonth] = useState(() => todayInEastern().slice(0, 7));
+  const [dateCompleted, setDateCompleted] = useState(() => todayInEastern());
   const [recordsChecked, setRecordsChecked] = useState("");
   const [recordsUpdated, setRecordsUpdated] = useState("");
   const [correctionsIssued, setCorrectionsIssued] = useState("0");

@@ -11,6 +11,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { getAdminFeeRecord, markAdminFeeRecordVerifiedToday, updateAdminFeeRecord, type AdminFeeRecord } from "@/lib/admin-record-edit.functions";
 import { isAllowedArchiveUrl } from "@/lib/admin-record-edit";
 import { formatVerificationDate } from "@/lib/coverage-statistics";
+import { formatEasternTimestamp } from "@/lib/eastern-time";
+import { changedJsonKeys, formatHistoryJsonValue } from "@/lib/history-json";
 
 export const Route = createFileRoute("/_authenticated/admin/records/$recordId")({
   ssr: false,
@@ -150,11 +152,37 @@ function EditRecord({ initialRecord }: { initialRecord: AdminFeeRecord }) {
       {initialRecord.history.length === 0 ? <p className="mt-4 text-sm text-muted-foreground">No edits have been logged for this record.</p> : <div className="mt-4 overflow-x-auto rounded-lg border border-border"><table className="w-full min-w-[800px] text-sm">
         <thead className="bg-muted/50 text-left text-xs uppercase text-muted-foreground"><tr><th className="px-4 py-3">Date</th><th className="px-4 py-3">Field</th><th className="px-4 py-3">Old value</th><th className="px-4 py-3">New value</th></tr></thead>
         <tbody>{initialRecord.history.map((entry) => <tr key={entry.id} className="border-t border-border align-top">
-          <td className="whitespace-nowrap px-4 py-3">{new Date(entry.changed_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}</td><td className="px-4 py-3 font-medium">{entry.field_changed}</td><td className="max-w-80 px-4 py-3"><HistoryValue value={entry.old_value} /></td><td className="max-w-80 px-4 py-3"><HistoryValue value={entry.new_value} /></td>
+          <td className="whitespace-nowrap px-4 py-3">{formatEasternTimestamp(entry.changed_at)}</td><td className="px-4 py-3 font-medium">{entry.field_changed}</td><HistoryValues oldValue={entry.old_value} newValue={entry.new_value} />
         </tr>)}</tbody>
       </table></div>}
     </section>
   </>;
+}
+
+function HistoryValues({ oldValue, newValue }: { oldValue: unknown; newValue: unknown }) {
+  const [showFull, setShowFull] = useState(false);
+  const changes = changedJsonKeys(oldValue, newValue);
+  if (changes === null) return <>
+    <td className="max-w-80 px-4 py-3"><HistoryValue value={oldValue} /></td>
+    <td className="max-w-80 px-4 py-3"><HistoryValue value={newValue} /></td>
+  </>;
+  return <td colSpan={2} className="max-w-2xl px-4 py-3">
+    <ul className="space-y-1.5" aria-label="Changed JSON keys">
+      {changes.map((change) => <li key={change.key} className="break-words text-xs">
+        <span className="font-medium">{change.key}:</span>{" "}
+        <span className="text-muted-foreground">{formatHistoryJsonValue(change.oldValue)}</span>{" "}→{" "}
+        <span>{formatHistoryJsonValue(change.newValue)}</span>
+      </li>)}
+      {changes.length === 0 && <li className="text-xs text-muted-foreground">No changed keys detected.</li>}
+    </ul>
+    <Button type="button" variant="outline" size="sm" className="mt-3" aria-expanded={showFull} onClick={() => setShowFull((current) => !current)}>
+      {showFull ? "Hide full values" : "Show full values"}
+    </Button>
+    {showFull && <div className="mt-3 grid gap-3 md:grid-cols-2">
+      <div><p className="mb-1 text-xs font-medium">Old full value</p><HistoryValue value={oldValue} /></div>
+      <div><p className="mb-1 text-xs font-medium">New full value</p><HistoryValue value={newValue} /></div>
+    </div>}
+  </td>;
 }
 
 function HistoryValue({ value }: { value: unknown }) {

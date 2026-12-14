@@ -17,6 +17,15 @@ export type LinkCheckResult = {
   error: string | null;
 };
 
+export function isBlockedLink(result: LinkCheckResult | undefined): boolean {
+  return result?.status === 403 || result?.status === 429;
+}
+
+/** Blocking requires manual review, not the red source-error classification or count. */
+export function isLinkError(result: LinkCheckResult | undefined): boolean {
+  return result?.ok === false && !isBlockedLink(result);
+}
+
 export function isVerificationStale(lastVerified: string, today: string, thresholdDays = 35): boolean {
   const verified = Date.parse(`${lastVerified}T00:00:00Z`);
   const current = Date.parse(`${today}T00:00:00Z`);

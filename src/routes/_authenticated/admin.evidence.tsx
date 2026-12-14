@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { getEvidenceDashboard, reviewAlert, setManualCheck } from "@/lib/evidence.functions";
 import { isDueForManualCheck } from "@/lib/source-monitor";
+import { formatEasternTimestamp } from "@/lib/eastern-time";
 
 export const Route = createFileRoute("/_authenticated/admin/evidence")({
   ssr: false,
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/admin/evidence")({
 });
 
 const TYPE_LABEL: Record<string, string> = { monitor_weekly: "Monitor weekly", archive_once: "Archive once", manual: "Manual" };
-const fmt = (d: string | null) => (d ? new Date(d).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "—");
+const fmt = (d: string | null) => (d ? formatEasternTimestamp(d) : "—");
 
 function EvidencePage() {
   const qc = useQueryClient();

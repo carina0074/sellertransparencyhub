@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Summarize changed JSON keys in admin edit history, with full old/new values behind a toggle and no history writes; nested Etsy evidence diff and toggle verified in preview.
+- [x] Use America/New_York for explicit verification, edit-history, monthly-verification and snapshot dates; corrected only Etsy Currency conversion fee to December 13 with one normal last_verified history entry and value unchanged at 0.025.
+- [x] Classify HTTP 403/429 as amber manual-review blocks with a separate count; live preview found five blocked and zero source errors, while 404/410/5xx/network failures remain errors; 247 tests passed.
+
 - [x] Add an admin Archived source URL field backed by the existing evidence-capture archive links, restricted to web.archive.org, archive.ph and archive.today.
 - [x] Keep Mark as verified today separate from saving and place it beside Save record at the bottom; desktop/mobile checks and 238 tests passed without submitting either action or changing database hashes.
 

@@ -1,3 +1,5 @@
+import { formatEasternCalendarDate } from "./eastern-time";
+
 /** Current rows and historical events are independent collections. */
 export type CoverageRow = { marketplace: string; category: string; last_verified: string };
 export type DatabaseStats = {
@@ -38,8 +40,5 @@ export async function readCoverageStatistics(reader: CoverageReader): Promise<Da
 }
 
 export function formatVerificationDate(date: string | null): string {
-  if (!date) return "Not yet verified";
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-  }).format(new Date(`${date}T00:00:00Z`));
+  return formatEasternCalendarDate(date);
 }

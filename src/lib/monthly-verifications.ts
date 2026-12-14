@@ -1,3 +1,5 @@
+import { formatEasternMonth } from "./eastern-time";
+
 export type MonthlyVerification = {
   id: string;
   /** First day of the verification month, stored as YYYY-MM-01. */
@@ -57,6 +59,5 @@ export function latestVerificationDate(
 }
 
 export function formatVerificationMonth(month: string): string {
-  return new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" })
-    .format(new Date(`${month}T00:00:00Z`));
+  return formatEasternMonth(month);
 }

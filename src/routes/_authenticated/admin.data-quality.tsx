@@ -6,8 +6,9 @@ import { ExternalLink } from "lucide-react";
 import { AdminNav } from "@/components/layout/AdminNav";
 import { Button } from "@/components/ui/button";
 import { checkDataQualityLinks, getDataQualityRecords } from "@/lib/data-quality.functions";
-import { dataQualityCounts, dataQualityFlags, needsAttention, type LinkCheckResult } from "@/lib/data-quality";
+import { dataQualityCounts, dataQualityFlags, isBlockedLink, isLinkError, needsAttention, type LinkCheckResult } from "@/lib/data-quality";
 import { formatVerificationDate } from "@/lib/coverage-statistics";
+import { todayInEastern } from "@/lib/eastern-time";
 
 export const Route = createFileRoute("/_authenticated/admin/data-quality")({
   ssr: false,
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/_authenticated/admin/data-quality")({
 
 function LinkStatus({ result }: { result?: LinkCheckResult }) {
   if (!result) return <span className="text-muted-foreground">Not checked</span>;
+  if (isBlockedLink(result)) return <span className="font-medium text-warning-foreground">Blocked by site — verify manually (HTTP {result.status})</span>;
   return <span className={result.ok ? "text-primary" : "font-medium text-destructive"}>
     {result.status === null ? result.error : `HTTP ${result.status}`}
   </span>;
@@ -26,7 +28,7 @@ function DataQualityPage() {
   const fetchRecords = useServerFn(getDataQualityRecords);
   const checkLinks = useServerFn(checkDataQualityLinks);
   const { data: records, isLoading, error } = useQuery({ queryKey: ["data-quality-records"], queryFn: () => fetchRecords() });
-  const [today] = useState(() => new Date().toISOString().slice(0, 10));
+  const [today] = useState(() => todayInEastern());
   const [statuses, setStatuses] = useState<Record<string, LinkCheckResult>>({});
   const [checking, setChecking] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -35,7 +37,10 @@ function DataQualityPage() {
 
   const urls = [...new Set((records ?? []).flatMap((record) => record.archive_url ? [record.source_url, record.archive_url] : [record.source_url]))];
   const sourceErrorCount = checkComplete && records
-    ? records.filter((record) => statuses[record.source_url]?.ok === false).length
+    ? records.filter((record) => isLinkError(statuses[record.source_url])).length
+    : null;
+  const blockedSourceCount = checkComplete && records
+    ? records.filter((record) => isBlockedLink(statuses[record.source_url])).length
     : null;
   const counts = dataQualityCounts(records ?? [], today, sourceErrorCount);
   const rows = (records ?? []).filter((record) => needsAttention(record, today, statuses));
@@ -86,7 +91,8 @@ function DataQualityPage() {
           <dd className="mt-2 text-3xl font-semibold tabular-nums">{card.value}</dd>
         </div>)}
       </dl>
-      <p className="mt-3 text-xs text-muted-foreground">Source errors show a dash until all links have been checked. Archive statuses are checked at the same time.</p>
+      <p className="mt-3 text-sm font-medium text-warning-foreground">Blocked by site — verify manually: {blockedSourceCount ?? "—"}</p>
+      <p className="mt-1 text-xs text-muted-foreground">Source errors and blocked sources show a dash until all links have been checked. Blocked sources are not included in Source URL errors. Archive statuses are checked at the same time.</p>
       {checkError && <p role="alert" className="mt-4 text-sm text-destructive">{checkError}</p>}
       {checkComplete && <p role="status" className="mt-4 text-sm text-primary">Checked {urls.length} unique official source and archive URLs.</p>}
 
@@ -107,8 +113,8 @@ function DataQualityPage() {
                   {flags.noArchive && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs">No archive</span>}
                   {flags.noQuote && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs">No quote</span>}
                   {flags.stale && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs">Over 35 days</span>}
-                  {statuses[record.source_url]?.ok === false && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-destructive">Source error</span>}
-                  {record.archive_url && statuses[record.archive_url]?.ok === false && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-destructive">Archive error</span>}
+                  {isBlockedLink(statuses[record.source_url]) ? <span className="rounded-full bg-warning/15 px-2 py-0.5 text-xs text-warning-foreground">Blocked by site — verify manually</span> : isLinkError(statuses[record.source_url]) && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-destructive">Source error</span>}
+                  {record.archive_url && isBlockedLink(statuses[record.archive_url]) ? <span className="rounded-full bg-warning/15 px-2 py-0.5 text-xs text-warning-foreground">Blocked by site — verify manually</span> : record.archive_url && isLinkError(statuses[record.archive_url]) && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-destructive">Archive error</span>}
                 </div></td>
                 <td className="whitespace-nowrap px-4 py-3">{formatVerificationDate(record.last_verified)}</td>
                 <td className="px-4 py-3"><a href={record.source_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">Open <ExternalLink className="h-3 w-3" /></a><div className="mt-1 text-xs"><LinkStatus result={statuses[record.source_url]} /></div></td>
