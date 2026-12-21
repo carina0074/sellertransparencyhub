@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Apply proposed legacy 301 redirects only after approval: /resources → /guides; /insights and /impact-reports → /reports; /changelog/may-2026 → /changelog.
-- [ ] Resolve requested Fee Database title placement: /fees is the Fee Change Feed and /rate-card is the current Fee Database; awaiting user choice.
+- [x] Verify approved legacy 301 redirects: /resources → /guides; /insights and /impact-reports → /reports; /changelog/may-2026 → /changelog; preserve the other four routes and unknown-entry 404 behavior; HTTP and browser checks passed.
+- [x] Verify exact Fee Database title and canonical on /rate-card while preserving /fees title, and qualified Q2 description (124 characters); raw HTML/browser checks and all 299 tests passed, with no fee data or page-content changes and no publication.
 - [x] Verify homepage/Q2 metadata and single self-referencing canonical URLs on /, /fees and /reports/q2-2026 in raw HTML and the running preview; preserve Google verification, page content and fee data.
 
 - [x] Confirm existing Eastern dates, Etsy correction/history, blocked-link labels, JSON history toggle and About maintainer content without modifying records.

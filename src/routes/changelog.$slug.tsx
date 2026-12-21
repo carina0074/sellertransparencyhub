@@ -1,5 +1,5 @@
 import { shareImageMeta } from "@/lib/share-metadata";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft, Calendar, ExternalLink, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -7,6 +7,9 @@ import { getChangelogEntry, type ChangelogEntry } from "@/data/changelog";
 import { formatVerificationDate } from "@/lib/coverage-statistics";
 
 export const Route = createFileRoute("/changelog/$slug")({
+  beforeLoad: ({ params }) => {
+    if (params.slug === "may-2026") throw redirect({ to: "/changelog", statusCode: 301 });
+  },
   loader: ({ params }): ChangelogEntry => {
     const entry = getChangelogEntry(params.slug);
     if (!entry) throw notFound();

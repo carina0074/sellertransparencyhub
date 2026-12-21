@@ -1,4 +1,4 @@
-import { notFound, createFileRoute, Link } from "@tanstack/react-router";
+import { redirect, createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import {
   Microscope, Calendar, FileText, ChevronRight, ArrowRight, Layers,
@@ -21,9 +21,9 @@ const impactReportsQuery = queryOptions({
 });
 
 export const Route = createFileRoute("/impact-reports")({
-  // Hidden before publication (unsupported claims); source kept for future redevelopment.
+  // Approved permanent redirect; unpublished source remains unrendered.
   beforeLoad: () => {
-    throw notFound();
+    throw redirect({ to: "/reports", statusCode: 301 });
   },
   head: () => ({ meta: [{ title: "Page not found | Seller Transparency Hub" }, { name: "robots", content: "noindex, nofollow" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(impactReportsQuery),

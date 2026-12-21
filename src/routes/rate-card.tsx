@@ -48,13 +48,16 @@ export const Route = createFileRoute("/rate-card")({
   head: () => ({
     meta: [
       ...shareImageMeta,
-      { title: "Marketplace Fee Database — Amazon, Walmart, eBay, Shopify, Etsy rates" },
+      { title: "Marketplace Fee Database — U.S. Seller Fees with Official Sources | Seller Transparency Hub" },
       { name: "description", content: "Current U.S. seller fees on marketplaces and selling platforms (Amazon, Walmart, eBay, Etsy and Shopify), with pricing tiers, applicability, first-party evidence and current-value review status." },
-      { property: "og:title", content: "Marketplace Fee Database" },
+      { property: "og:title", content: "Marketplace Fee Database — U.S. Seller Fees with Official Sources | Seller Transparency Hub" },
+      { name: "twitter:title", content: "Marketplace Fee Database — U.S. Seller Fees with Official Sources | Seller Transparency Hub" },
+      { property: "og:url", content: "https://sellertransparency.com/rate-card" },
       { property: "og:description", content: "Current U.S. marketplace fees with pricing conditions, official evidence and separate current-value and effective-date information." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://sellertransparency.com/rate-card" }],
   }),
   loader: ({ context }) =>
     Promise.all([

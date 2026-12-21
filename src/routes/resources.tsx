@@ -1,4 +1,4 @@
-import { notFound, createFileRoute, Link } from "@tanstack/react-router";
+import { redirect, createFileRoute, Link } from "@tanstack/react-router";
 import {
   BookOpen, LineChart, ShieldCheck, PackageOpen, Gavel, ArrowRight,
 } from "lucide-react";
@@ -7,9 +7,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/resources")({
-  // Hidden before publication (unsupported claims); source kept for future redevelopment.
+  // Approved permanent redirect; unpublished source remains unrendered.
   beforeLoad: () => {
-    throw notFound();
+    throw redirect({ to: "/guides", statusCode: 301 });
   },
   head: () => ({ meta: [{ title: "Page not found | Seller Transparency Hub" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: ResourcesPage,

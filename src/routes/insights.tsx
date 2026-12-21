@@ -1,4 +1,4 @@
-import { notFound, createFileRoute, Link } from "@tanstack/react-router";
+import { redirect, createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { TrendingUp, TrendingDown, Users, Activity, Calendar, ArrowRight, BarChart3 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -18,9 +18,9 @@ const insightsQuery = queryOptions({
 });
 
 export const Route = createFileRoute("/insights")({
-  // Hidden before publication (unsupported claims); source kept for future redevelopment.
+  // Approved permanent redirect; unpublished source remains unrendered.
   beforeLoad: () => {
-    throw notFound();
+    throw redirect({ to: "/reports", statusCode: 301 });
   },
   head: () => ({ meta: [{ title: "Page not found | Seller Transparency Hub" }, { name: "robots", content: "noindex, nofollow" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(insightsQuery),
