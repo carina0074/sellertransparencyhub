@@ -29,6 +29,7 @@ const homePolicyChangesQuery = queryOptions({ queryKey: ["policy-changes"], quer
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { name: "google-site-verification", content: "lMvs7-YPvUmj01PVYT5jg9F0ME_LelJxPRE25RxwfCU" },
       ...shareImageMeta,
       { title: "Independent Marketplace Transparency Research for U.S. Small Businesses" },
       { name: "description", content: "Independent research and searchable, source-linked fee records for U.S. small business marketplace sellers: fee database, fee change feed, calculator, and policy archive." },
