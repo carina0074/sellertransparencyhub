@@ -36,10 +36,12 @@ export const Route = createFileRoute("/fees")({
       { title: "Seller Fee Change Feed — Recorded Marketplace Fee Changes" },
       { name: "description", content: "A manually maintained collection of documented historical marketplace fee changes with first-party evidence, applicability and effective-date precision." },
       { property: "og:title", content: "Seller Fee Change Feed" },
+      { property: "og:url", content: "https://sellertransparency.com/fees" },
       { property: "og:description", content: "Documented historical marketplace fee changes with first-party evidence and clearly stated effective-date precision; not exhaustive marketplace coverage." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://sellertransparency.com/fees" }],
   }),
   loader: ({ context }) => Promise.all([
     context.queryClient.ensureQueryData(feeChangesQuery),

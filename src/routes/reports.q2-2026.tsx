@@ -13,14 +13,18 @@ export const Route = createFileRoute("/reports/q2-2026")({
   head: () => ({
     meta: [
       ...shareImageMeta,
-      { title: "Q2 2026 Marketplace Fee Transparency Report — Seller Transparency Hub" },
-      { name: "description", content: "Historical Q2 2026 analysis of marketplace fee transparency across Amazon, Walmart, eBay, and Etsy, with source citations added in an October 2026 review." },
-      { property: "og:title", content: "Q2 2026 Marketplace Fee Transparency Report" },
-      { property: "og:description", content: "Historical Q2 2026 publication on fee categories and transparency across four marketplaces, with an October 2026 source review." },
+      { title: "Q2 2026 Fee Transparency Report: Amazon, Walmart, eBay & Etsy | Seller Transparency Hub" },
+      { name: "description", content: "Q2 2026 fee transparency across Amazon, Walmart, eBay and Etsy, with official marketplace sources linked for every factual claim." },
+      { property: "og:title", content: "Q2 2026 Fee Transparency Report: Amazon, Walmart, eBay & Etsy | Seller Transparency Hub" },
+      { property: "og:description", content: "Q2 2026 fee transparency across Amazon, Walmart, eBay and Etsy, with official marketplace sources linked for every factual claim." },
+      { name: "twitter:title", content: "Q2 2026 Fee Transparency Report: Amazon, Walmart, eBay & Etsy | Seller Transparency Hub" },
+      { name: "twitter:description", content: "Q2 2026 fee transparency across Amazon, Walmart, eBay and Etsy, with official marketplace sources linked for every factual claim." },
+      { property: "og:url", content: "https://sellertransparency.com/reports/q2-2026" },
       { property: "og:type", content: "article" },
       { property: "article:author", content: "Chuhan Qu" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://sellertransparency.com/reports/q2-2026" }],
   }),
   component: Q2_2026_ReportPage,
 });

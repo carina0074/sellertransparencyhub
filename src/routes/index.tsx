@@ -31,13 +31,16 @@ export const Route = createFileRoute("/")({
     meta: [
       { name: "google-site-verification", content: "lMvs7-YPvUmj01PVYT5jg9F0ME_LelJxPRE25RxwfCU" },
       ...shareImageMeta,
-      { title: "Independent Marketplace Transparency Research for U.S. Small Businesses" },
+      { title: "Seller Transparency Hub — Source-Verified Marketplace Fee Database (Amazon, eBay, Walmart, Etsy, Shopify)" },
       { name: "description", content: "Independent research and searchable, source-linked fee records for U.S. small business marketplace sellers: fee database, fee change feed, calculator, and policy archive." },
-      { property: "og:title", content: "Independent Marketplace Transparency Research for U.S. Small Businesses" },
+      { property: "og:title", content: "Seller Transparency Hub — Source-Verified Marketplace Fee Database (Amazon, eBay, Walmart, Etsy, Shopify)" },
+      { name: "twitter:title", content: "Seller Transparency Hub — Source-Verified Marketplace Fee Database (Amazon, eBay, Walmart, Etsy, Shopify)" },
+      { property: "og:url", content: "https://sellertransparency.com" },
       { property: "og:description", content: "Independent research and searchable, source-linked fee records for U.S. small business marketplace sellers." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://sellertransparency.com" }],
   }),
   loader: ({ context }) =>
     Promise.all([
