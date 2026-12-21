@@ -54,6 +54,7 @@ export function guideHead(guide: typeof subtitleGuide, answer: string | null) {
       { property: "og:title", content: guide.seoTitle },
       { property: "og:description", content: guide.description },
       { property: "og:type", content: "article" },
+      { property: "article:author", content: "Chuhan Qu" },
       { name: "twitter:card", content: "summary" },
       { property: "og:url", content: url },
     ],

@@ -349,6 +349,9 @@ function Index() {
                 {step.title === "Archived copy" && (
                   <p className="mt-2 text-sm"><ArchiveCoverageLink records={feeRecords} archiveLinks={archiveLinks} /></p>
                 )}
+                {step.title === "Dated check" && (
+                  <p className="mt-2 text-sm font-medium text-foreground">Verified in the last 35 days: {coverage.recentlyVerifiedRecords} of {coverage.activeRecords} records</p>
+                )}
               </li>
             ))}
           </ol>

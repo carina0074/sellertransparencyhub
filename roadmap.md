@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Confirm existing Eastern dates, Etsy correction/history, blocked-link labels, JSON history toggle and About maintainer content without modifying records.
+- [x] Add live 35-day verification coverage to homepage and For advisors (10 of 46 at review), plus sitewide and report/guide author metadata.
+- [x] Test date boundaries, coverage pagination, all five report/guide author tags, desktop/mobile counts and signed-in date/history preview; 290 tests pass, no fee writes and no publication.
+
 - [x] Add privacy-friendly daily CSV-download and public-data-API counters from December 13, 2026 (America/New_York), with no backfill, IP addresses, user-agent storage or request logs.
 - [x] Exclude recognizable bots and automated/data-center clients where possible; report excluded totals separately.
 - [x] Add an admin Usage tab with daily/monthly totals, CSV export, access checks, tests and signed-in preview verification; preserve existing dataset analytics.

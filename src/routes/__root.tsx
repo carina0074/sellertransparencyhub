@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Seller Transparency Hub | Fees & Profit Tools" },
       { name: "description", content: "Independent fee research and educational tools for sellers on marketplaces and selling platforms (Amazon, Walmart, eBay, Etsy and Shopify): fee database, fee change feed, calculator, and quarterly reports." },
-      { name: "author", content: "Seller Transparency Hub" },
+      { name: "author", content: "Chuhan Qu" },
       { property: "og:title", content: "Seller Transparency Hub | Fees & Profit Tools" },
       { property: "og:description", content: "Independent fee research and educational tools for sellers on marketplaces and selling platforms (Amazon, Walmart, eBay, Etsy and Shopify): fee database, fee change feed, calculator, and quarterly reports." },
       { property: "og:type", content: "website" },

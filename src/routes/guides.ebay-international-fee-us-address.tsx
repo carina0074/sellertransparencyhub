@@ -23,6 +23,7 @@ export const Route = createFileRoute("/guides/ebay-international-fee-us-address"
       { property: "og:title", content: guideSeoTitle },
       { property: "og:description", content: guideDescription },
       { property: "og:type", content: "article" },
+      { property: "article:author", content: "Chuhan Qu" },
       { name: "twitter:card", content: "summary" },
       { property: "og:url", content: `https://sellertransparency.com/guides/${guideSlug}` },
     ],

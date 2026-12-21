@@ -18,6 +18,7 @@ export const Route = createFileRoute("/reports/q2-2026")({
       { property: "og:title", content: "Q2 2026 Marketplace Fee Transparency Report" },
       { property: "og:description", content: "Historical Q2 2026 publication on fee categories and transparency across four marketplaces, with an October 2026 source review." },
       { property: "og:type", content: "article" },
+      { property: "article:author", content: "Chuhan Qu" },
       { name: "twitter:card", content: "summary" },
     ],
   }),

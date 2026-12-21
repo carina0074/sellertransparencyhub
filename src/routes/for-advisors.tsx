@@ -80,6 +80,7 @@ function ForAdvisorsPage() {
             ))}
           </dl>
           <p className="mt-6 text-sm"><ArchiveCoverageLink records={feeRecords} archiveLinks={archiveLinks} /></p>
+          <p className="mt-2 text-sm font-medium text-foreground">Verified in the last 35 days: {coverage.recentlyVerifiedRecords} of {coverage.activeRecords} records</p>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{ADVISOR_DISCLAIMER}</p>
         </section>
 
